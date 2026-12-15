@@ -1,0 +1,105 @@
+/* =====================================================================
+   Elisse Tours - base styles (shared by the public site and Admin)
+   Colors and fonts follow the Figma design (cream, sage, forest green, serif headings).
+   To change the look, edit the values in :root below.
+   Rules for older readers stay on: 18px text, strong contrast, big buttons, clear focus.
+   ===================================================================== */
+:root {
+  /* Palette from the brand file */
+  --primary: #70C5C5;        /* teal: main call-to-action buttons (dark text on it) */
+  --bg: #FFFFFF;             /* page background */
+  --text: #1F2937;           /* text, dark sections */
+  --secondary: #E8F5F4;      /* light mint: strips, cards, hover */
+
+  /* Darker shades of the teal, for links and small text on white (the light teal alone is too pale to read) */
+  --primary-hover: #5BB5B5;
+  --primary-deep: #1B6B6B;
+  --primary-deeper: #14504F;
+
+  --muted: #4B5563;
+  --line: #D5E3E2;
+  --field: #6B7F80;          /* form borders */
+  --brick: #9A3B12;          /* small warning accents only */
+  --ok: #14772F;
+  --danger: #A61B1B;
+  --font: "Atkinson Hyperlegible", "Segoe UI", Verdana, Tahoma, Arial, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+html { font-size: 112.5%; scroll-behavior: smooth; }   /* 1rem = 18px */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3, h4 { color: var(--text); line-height: 1.2; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; }
+h3, h4 { font-weight: 700; }
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.4rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+h3 { font-size: 1.3rem; }
+p, li { max-width: 70ch; }
+
+a { color: var(--primary-deep); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+
+/* Keyboard focus you can actually see */
+:focus-visible { outline: 3px solid var(--primary-deep); outline-offset: 3px; border-radius: 4px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0; z-index: 3000;
+  background: #fff; color: var(--text); padding: .75rem 1.25rem; font-weight: 700;
+}
+.skip-link:focus { left: .5rem; top: .5rem; }
+
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .85rem; font-weight: 700; color: var(--muted); margin-bottom: .6rem; }
+
+/* ---------- Big buttons ---------- */
+.btn {
+  font-family: var(--font);
+  font-size: 1.1rem; font-weight: 700;
+  min-height: 3.25rem;
+  padding: .7rem 1.5rem;
+  border-radius: .75rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+}
+.btn-lg { min-height: 3.75rem; font-size: 1.2rem; padding: .8rem 1.9rem; }
+.btn-cta   { background: var(--primary); border: 2px solid var(--text); color: var(--text); }
+.btn-cta:hover, .btn-cta:focus-visible { background: var(--primary-hover); border-color: var(--text); color: var(--text); }
+.btn-brand { background: var(--primary-deep); border: 2px solid var(--primary-deep); color: #fff; }
+.btn-brand:hover, .btn-brand:focus-visible { background: var(--primary-deeper); border-color: var(--primary-deeper); color: #fff; }
+.btn-outline-brand { background: transparent; border: 2px solid var(--primary-deep); color: var(--primary-deep); }
+.btn-outline-brand:hover { background: var(--secondary); color: var(--text); }
+.btn-pill { background: var(--secondary); border: 2px solid var(--secondary); color: var(--text); border-radius: 3rem; padding-left: 1.6rem; padding-right: 1.6rem; }
+.btn-pill:hover, .btn-pill:focus-visible { background: #CFE8E6; border-color: #CFE8E6; color: var(--text); }
+.btn-light-solid { background: #fff; border: 2px solid #fff; color: var(--text); }
+.btn-light-solid:hover { background: var(--secondary); border-color: var(--secondary); color: var(--text); }
+.btn-viber { background: #5B4BD0; border: 2px solid #5B4BD0; color: #fff; }
+.btn-viber:hover { background: #4638b0; border-color: #4638b0; color: #fff; }
+.btn-whatsapp { background: #0F7B3E; border: 2px solid #0F7B3E; color: #fff; }
+.btn-whatsapp:hover { background: #0b6232; border-color: #0b6232; color: #fff; }
+.btn-messenger { background: #0866D6; border: 2px solid #0866D6; color: #fff; }
+.btn-messenger:hover { background: #0652ac; border-color: #0652ac; color: #fff; }
+
+/* ---------- Forms: few fields, big, clearly labelled ---------- */
+.form-label { font-weight: 700; font-size: 1.05rem; margin-bottom: .35rem; color: var(--text); }
+.form-control, .form-select {
+  font-family: var(--font);
+  font-size: 1.1rem; min-height: 3.25rem;
+  border: 2px solid var(--field); border-radius: .75rem; padding: .6rem .9rem;
+}
+.form-control:focus, .form-select:focus { border-color: var(--primary-deep); box-shadow: 0 0 0 .25rem rgba(27, 107, 107, .25); }
+.field-error, .text-danger { color: var(--danger) !important; font-weight: 700; display: block; margin-top: .3rem; }
+.form-hint { color: var(--muted); font-size: .95rem; margin-top: .3rem; }
+
+/* ---------- Messages ---------- */
+.alert { font-size: 1.05rem; border-width: 2px; border-radius: .75rem; display: flex; align-items: flex-start; gap: .7rem; }
+.alert-success { background: #E6F4EA; border-color: var(--ok); color: #0E4F20; }
+.alert-danger  { background: #FBE9E9; border-color: var(--danger); color: #701212; }
+.alert-info    { background: var(--secondary); border-color: var(--primary-deep); color: var(--text); }
+.alert ul { margin: 0; padding-left: 1.1rem; }
